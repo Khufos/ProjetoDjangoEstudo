@@ -2,10 +2,13 @@
 Topics:
 <ul>
     {% for topic in topics %}
-    <li>{{topic}}</li>
+    <li>
+<a href="{% url 'topic' topic.id %}"> {{topic}} </a>
+    </li>
     {% empty %}
       <li>Não há topicos adicionados</li>
     {% endfor%}
 </ul>
+<a href={% url 'new_topic' %}> Vai para tela de adicionar um Titulo</a>
 
 {% endblock content%}

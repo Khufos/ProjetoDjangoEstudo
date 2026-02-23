@@ -1,25 +1,35 @@
+""" 
+Esse comentário explica o que o arquivo faz:
+- Ele guarda a lista de URLs (urlpatterns).
+- Cada URL aponta para uma view.
 """
-URL configuration for admin project.
 
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.0/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
-from django.urls import path,include
+from django.urls import path, include
+# Importa a função 'path' (para criar rotas) e 'include' (para incluir outras configurações de URL).
+
 from . import views
+# Importa o arquivo 'views.py' da mesma pasta, para poder usar as funções que você criou lá.
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('topics', views.topics, name='topics'),
-    path('topic/<topic_id>', views.topic, name='topic'),
-  
+    # Quando o usuário acessa a raiz do site (ex: http://localhost:8000/),
+    # o Django chama a função 'index' da views.py.
+    # O 'name' serve para identificar essa rota em outros lugares do código.
+
+    path('topics/', views.topics, name='topics'),
+    # Quando o usuário acessa /topics/, chama a função 'topics' que mostra todos os assuntos.
+
+    path('topics/<topic_id>', views.topic, name='topic'),
+    # Quando acessa /topics/algum_id, chama a função 'topic' que mostra um assunto específico.
+    # O <topic_id> é um parâmetro que o Django passa para a função.
+
+    path('new_topic', views.new_topic, name='new_topic'),
+    # Quando acessa /new_topic, chama a função 'new_topic' que cria um novo assunto.
+
+    path('new_entry/<topic_id>', views.new_entry, name='new_entry'),
+    # Quando acessa /new_entry/algum_id, chama a função 'new_entry' para adicionar uma entrada
+    # dentro de um assunto específico.
+
+    path('edit_entry/<entry_id>', views.edit_entry, name='edit_entry')
+    # Quando acessa /edit_entry/algum_id, chama a função 'edit_entry' para editar uma entrada existente.
 ]

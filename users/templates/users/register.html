@@ -1,0 +1,23 @@
+{% extends "learning_logs/base.html" %}
+<!-- Diz que este template herda de outro chamado base.html.
+     Isso significa que ele aproveita a estrutura principal (menu, cabeçalho, rodapé)
+     e só muda o conteúdo dentro do bloco definido. -->
+
+{% block content %}
+<!-- Abre o bloco chamado "content". É aqui que o conteúdo específico da página vai aparecer. -->
+
+<form method="post">
+    {% csrf_token %}
+    <!-- Gera automaticamente um token de segurança contra ataques CSRF.
+         Esse token é obrigatório em formulários POST no Django. -->
+
+    {{ form.as_p }}
+    <!-- Renderiza o formulário que foi passado pela view.
+         O "as_p" faz com que cada campo seja colocado dentro de um <p> (parágrafo). -->
+
+    <button type="submit">Cadastrar</button>
+    <!-- Botão para enviar o formulário. -->
+</form>
+
+{% endblock content %}
+<!-- Fecha o bloco "content". -->

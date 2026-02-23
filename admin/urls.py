@@ -1,23 +1,22 @@
 """
-URL configuration for admin project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.0/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+Esse comentário explica que o arquivo guarda as rotas (URLs) do projeto.
+Ele mostra exemplos de como usar funções, classes e incluir outras configurações de URL.
 """
+
 from django.contrib import admin
-from django.urls import path,include
+# Importa o módulo de administração do Django (painel admin).
+
+from django.urls import path, include
+# Importa 'path' (para criar rotas) e 'include' (para incluir outras configurações de URL).
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',include('learning_logs.urls'))
+    # Quando o usuário acessa /admin/, abre o painel administrativo do Django.
+
+    path('', include('learning_logs.urls')),
+    # Quando o usuário acessa a raiz do site (ex: http://localhost:8000/),
+    # o Django usa as rotas definidas dentro do arquivo learning_logs/urls.py.
+
+    path('users/', include('users.urls')),
+    # Quando o usuário acessa /users/, o Django usa as rotas definidas dentro de users/urls.py.
 ]

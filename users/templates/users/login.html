@@ -1,0 +1,31 @@
+{% extends "learning_logs/base.html" %}
+<!-- Esse template herda a estrutura principal (base.html),
+     aproveitando cabeçalho, rodapé, etc. -->
+
+{% block content %}
+<!-- Abre o bloco de conteúdo específico da página. -->
+
+{% if error %}
+<p>Seu login e senha estão incorretos , por favor tente novamente...</p>
+{% endif %}
+<!-- Se a variável 'error' for True (vinda da view),
+     mostra a mensagem de erro para o usuário. -->
+
+<a href={% url 'register'%}>Se cadastre</a>
+<!-- Link para a página de cadastro de novo usuário.
+     O {% url 'register' %} gera automaticamente a URL da view 'register'. -->
+
+<form action="{% url 'login' %}" method="post">
+  {% csrf_token %}
+  <!-- Token de segurança obrigatório em formulários POST. -->
+
+  {{ form.as_p }}
+  <!-- Renderiza o formulário de login (campos login e senha),
+       colocando cada campo dentro de um <p>. -->
+
+  <button name="submit">Entrar</button>
+  <!-- Botão para enviar o formulário. -->
+</form>
+
+{% endblock content %}
+<!-- Fecha o bloco de conteúdo. -->
